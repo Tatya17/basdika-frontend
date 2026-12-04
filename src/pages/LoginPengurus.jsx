@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { IdCard, Lock, Eye, EyeOff, ArrowRight, ArrowLeftCircle, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import {
+  IdCard,
+  Lock,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  ArrowLeftCircle,
+  ShieldCheck,
+} from 'lucide-react';
 import logoBankSampah from '../assets/logo-banksampah.png';
 import './LoginPengurus.css';
 
@@ -10,37 +19,38 @@ const LoginPengurus = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert(`Login berhasil dengan ID: ${username}`);
+    alert(`Login berhasil diproses untuk ID: ${username}`);
   };
 
   return (
-    <div className="login-page-container">
-      <div className="login-card">
-        {/* Bagian Logo & Judul */}
-        <div className="login-header">
-          <img 
-            src={logoBankSampah} 
-            alt="Logo Bank Sampah Desa Kebraon" 
-            className="login-logo" 
+    <div className="login-page-wrapper">
+      <div className="login-card-box">
+        {/* LOGO */}
+        <div className="login-logo-area">
+          <img
+            src={logoBankSampah}
+            alt="Logo Bank Sampah Desa Kebraon"
+            className="login-logo-img"
           />
-          <h1 className="login-title">Login Pengurus Bank Sampah</h1>
-          <p className="login-subtitle">
-            Portal authentikasi pengurus Bank Sampah Desa Kebraon
-          </p>
         </div>
 
-        {/* Form Login */}
-        <form onSubmit={handleSubmit} className="login-form">
-          {/* Input Username */}
-          <div className="form-group">
-            <label htmlFor="username" className="form-label">
+        {/* JUDUL & SUBJUDUL */}
+        <h1 className="login-heading">Login Pengurus Bank Sampah</h1>
+        <p className="login-subtext">
+          Portal authentikasi pengurus Bank Sampah Desa Kebraon
+        </p>
+
+        {/* FORM LOGIN */}
+        <form className="login-form-area" onSubmit={handleSubmit}>
+          {/* USERNAME */}
+          <div className="login-field-group">
+            <label className="login-field-label">
               USERNAME / ID PENGURUS
             </label>
-            <div className="input-wrapper">
-              <IdCard className="input-icon" size={18} />
+            <div className="login-input-box">
+              <IdCard size={17} className="login-field-icon" />
               <input
                 type="text"
-                id="username"
                 placeholder="Contoh: ADM-DESA-01"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
@@ -49,21 +59,27 @@ const LoginPengurus = () => {
             </div>
           </div>
 
-          {/* Input Kata Sandi */}
-          <div className="form-group">
-            <div className="label-row">
-              <label htmlFor="password" className="form-label">
-                KATA SANDI
-              </label>
-              <a href="#lupa-sandi" className="forgot-link">
+          {/* KATA SANDI */}
+          <div className="login-field-group">
+            <div className="login-label-header">
+              <label className="login-field-label">KATA SANDI</label>
+              <a
+                href="#lupa-sandi"
+                className="login-forgot-btn"
+                onClick={(e) => {
+                  e.preventDefault();
+                  alert(
+                    'Silakan hubungi Admin Pusat RW 01–05 untuk reset kata sandi pengurus.'
+                  );
+                }}
+              >
                 Lupa Kata Sandi?
               </a>
             </div>
-            <div className="input-wrapper">
-              <Lock className="input-icon" size={18} />
+            <div className="login-input-box">
+              <Lock size={17} className="login-field-icon" />
               <input
                 type={showPassword ? 'text' : 'password'}
-                id="password"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -71,34 +87,34 @@ const LoginPengurus = () => {
               />
               <button
                 type="button"
-                className="toggle-password-btn"
+                className="login-eye-btn"
                 onClick={() => setShowPassword(!showPassword)}
-                aria-label="Tampilkan kata sandi"
+                aria-label="Tampilkan atau sembunyikan kata sandi"
               >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
               </button>
             </div>
           </div>
 
-          {/* Tombol Masuk */}
-          <button type="submit" className="submit-btn">
+          {/* TOMBOL MASUK */}
+          <button type="submit" className="login-submit-btn">
             <span>Masuk Sistem</span>
-            <ArrowRight size={18} />
+            <ArrowRight size={17} />
           </button>
         </form>
 
-        {/* Link Kembali ke Beranda */}
-        <div className="back-link-wrapper">
-          <a href="#beranda" className="back-link">
+        {/* LINK KEMBALI KE BERANDA */}
+        <div className="login-back-area">
+          <Link to="/" className="login-back-link">
             <ArrowLeftCircle size={15} />
             <span>Kembali ke Beranda</span>
-          </a>
+          </Link>
         </div>
 
-        {/* Kotak Peringatan Keamanan */}
-        <div className="security-alert-box">
-          <ShieldCheck className="security-icon" size={20} />
-          <p className="security-text">
+        {/* KOTAK PERINGATAN KEAMANAN */}
+        <div className="login-security-box">
+          <ShieldCheck size={18} className="login-shield-icon" />
+          <p className="login-security-text">
             <strong>Peringatan Keamanan:</strong> Akses terbatas hanya untuk
             pengurus terdaftar RT/RW. Semua upaya authentikasi dicatat secara
             digital.

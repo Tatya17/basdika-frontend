@@ -1,148 +1,162 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Inter', sans-serif;
-}
-
-.login-page-container {
+.login-page-wrapper {
   min-height: 100vh;
+  width: 100%;
   background-color: #e4f7ec;
+  color-scheme: light;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 24px;
+  padding: 28px 16px;
+  box-sizing: border-box;
 }
 
-.login-card {
+.login-card-box {
   background-color: #ffffff;
   width: 100%;
   max-width: 440px;
-  border-radius: 16px;
-  padding: 40px 36px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-}
-
-.login-header {
+  border-radius: 18px;
+  padding: 32px 36px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
   text-align: center;
-  margin-bottom: 28px;
+  box-sizing: border-box;
 }
 
-.login-logo {
-  width: 96px;
-  height: 96px;
+/* LOGO */
+.login-logo-area {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.login-logo-img {
+  width: 82px;
+  height: auto;
   object-fit: contain;
-  margin-bottom: 1 px;
 }
 
-.login-title {
-  font-size: 22px;
-  font-weight: 700;
+/* JUDUL & SUBJUDUL (TIDAK MEPET & TIDAK TERLALU TEBAL) */
+.login-heading {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  line-height: 1.3;
   color: #111827;
-  margin-bottom: 6px;
-  white-space: nowrap;
+  margin: 0 0 8px 0;
 }
 
-.login-subtitle {
-  font-size: 12.5px;
-  color: #9ca3af;
+.login-subtext {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #6b7280;
+  margin: 0 0 24px 0;
 }
 
-.form-group {
-  margin-bottom: 18px;
+/* FORM AREA */
+.login-form-area {
+  text-align: left;
 }
 
-.label-row {
+.login-field-group {
+  margin-bottom: 16px;
+}
+
+.login-field-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #374151;
+  letter-spacing: 0.4px;
+  margin-bottom: 7px;
+}
+
+.login-label-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 
-.form-label {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  color: #1f2937;
-  letter-spacing: 0.3px;
-  margin-bottom: 6px;
-}
-
-.label-row .form-label {
+.login-label-header .login-field-label {
   margin-bottom: 0;
 }
 
-.forgot-link {
-  font-size: 11.5px;
+.login-forgot-btn {
+  font-size: 11px;
   font-weight: 600;
   color: #059669;
   text-decoration: none;
 }
 
-.forgot-link:hover {
+.login-forgot-btn:hover {
   text-decoration: underline;
 }
 
-.input-wrapper {
-  position: relative;
+/* KOTAK INPUT PUTIH BERSIH & RATA KIRI */
+.login-input-box {
   display: flex;
   align-items: center;
-}
-
-.input-icon {
-  position: absolute;
-  left: 14px;
-  color: #9ca3af;
-  pointer-events: none;
-}
-
-.input-wrapper input {
-  width: 100%;
-  padding: 11px 40px 11px 42px;
   border: 1px solid #d1d5db;
-  border-radius: 8px;
-  font-size: 13.5px;
-  color: #111827;
-  background-color: #f9fafb;
-  transition: border-color 0.2s, background-color 0.2s;
+  border-radius: 9px;
+  padding: 0 13px;
+  height: 42px;
+  background-color: #ffffff !important;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.input-wrapper input::placeholder {
-  color: #9ca3af;
-}
-
-.input-wrapper input:focus {
-  outline: none;
+.login-input-box:focus-within {
   border-color: #059669;
-  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
 }
 
-.toggle-password-btn {
-  position: absolute;
-  right: 12px;
+.login-field-icon {
+  color: #9ca3af;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.login-input-box input {
+  flex: 1;
+  width: 100%;
+  border: none !important;
+  outline: none !important;
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  font-family: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  padding: 0;
+}
+
+.login-input-box input::placeholder {
+  color: #9ca3af !important;
+}
+
+.login-eye-btn {
   background: none;
   border: none;
   color: #9ca3af;
   cursor: pointer;
+  padding: 4px;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
-.toggle-password-btn:hover {
+.login-eye-btn:hover {
   color: #4b5563;
 }
 
-.submit-btn {
+/* TOMBOL MASUK SISTEM */
+.login-submit-btn {
   width: 100%;
-  margin-top: 8px;
-  padding: 12px;
+  height: 42px;
+  margin-top: 6px;
   background-color: #059669;
   color: #ffffff;
   border: none;
-  border-radius: 8px;
-  font-size: 14px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
   font-weight: 600;
   display: flex;
   justify-content: center;
@@ -152,51 +166,56 @@
   transition: background-color 0.2s;
 }
 
-.submit-btn:hover {
+.login-submit-btn:hover {
   background-color: #047857;
 }
 
-.back-link-wrapper {
+/* LINK KEMBALI KE BERANDA */
+.login-back-area {
+  margin: 16px 0 18px;
   text-align: center;
-  margin: 20px 0 24px;
 }
 
-.back-link {
+.login-back-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   color: #6b7280;
   text-decoration: none;
+  transition: color 0.2s;
 }
 
-.back-link:hover {
-  color: #111827;
+.login-back-link:hover {
+  color: #059669;
 }
 
-.security-alert-box {
+/* KOTAK PERINGATAN KEAMANAN */
+.login-security-box {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px 14px;
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
-  background-color: #ffffff;
+  gap: 10px;
+  text-align: left;
 }
 
-.security-icon {
+.login-shield-icon {
   color: #059669;
   flex-shrink: 0;
   margin-top: 2px;
 }
 
-.security-text {
+.login-security-text {
   font-size: 11px;
-  line-height: 1.5;
+  line-height: 1.45;
   color: #6b7280;
+  margin: 0;
 }
 
-.security-text strong {
-  color: #1f2937;
+.login-security-text strong {
+  color: #374151;
 }
