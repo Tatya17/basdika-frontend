@@ -1,17 +1,45 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+} from 'react-router-dom';
 import Beranda from './pages/Beranda';
 import CekTabungan from './pages/CekTabungan';
 import LoginPengurus from './pages/LoginPengurus';
 
+const ScrollToTop = () => {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  }, [pathname, hash]);
+
+  return null;
+};
+
 function App() {
   return (
-    <BrowserRouter>
+    <Router>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Beranda />} />
+        <Route
+          path="/jadwal-penjemputan"
+          element={<Navigate to="/#jadwal" replace />}
+        />
+        <Route
+          path="/katalog-harga"
+          element={<Navigate to="/#katalog" replace />}
+        />
         <Route path="/cek-tabungan" element={<CekTabungan />} />
         <Route path="/login" element={<LoginPengurus />} />
       </Routes>
-    </BrowserRouter>
+    </Router>
   );
 }
 

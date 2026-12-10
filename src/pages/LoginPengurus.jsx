@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   IdCard,
   Lock,
@@ -8,119 +8,260 @@ import {
   ArrowRight,
   ArrowLeftCircle,
   ShieldCheck,
+  AlertCircle,
+  LockKeyhole,
+  MessageCircle,
 } from 'lucide-react';
-import logoBankSampah from '../assets/logo-banksampah.png';
+import logoBasdika from '../assets/logo-banksampah.png';
 import './LoginPengurus.css';
 
+const KREDENSIAL_PENGURUS = {
+  username: 'ADM-DESA-01',
+  password: 'Kebraon123',
+};
+
 const LoginPengurus = () => {
+  const navigate = useNavigate();
+
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleSubmit = (e) => {
+  const [errorUsername, setErrorUsername] = useState('');
+  const [errorPassword, setErrorPassword] = useState('');
+  const [bannerError, setBannerError] = useState(false);
+  const [sisaPercobaan, setSisaPercobaan] = useState(3);
+
+  const [isLupaSandi, setIsLupaSandi] = useState(false);
+
+  const handleLogin = (e) => {
     e.preventDefault();
-    alert(`Login berhasil diproses untuk ID: ${username}`);
+
+    const cleanUser = username.trim().toUpperCase();
+    const cleanPass = password.trim();
+
+    let hasEmptyError = false;
+    setBannerError(false);
+
+    if (!cleanUser) {
+      setErrorUsername('ID Pengurus wajib diisi');
+      hasEmptyError = true;
+    } else {
+      setErrorUsername('');
+    }
+
+    if (!cleanPass) {
+      setErrorPassword('Kata sandi tidak boleh kosong');
+      hasEmptyError = true;
+    } else {
+      setErrorPassword('');
+    }
+
+    if (hasEmptyError) return;
+
+    if (
+      cleanUser === KREDENSIAL_PENGURUS.username &&
+      cleanPass === KREDENSIAL_PENGURUS.password
+    ) {
+      navigate('/dashboard-pengurus');
+    } else {
+      const sisaBaru = Math.max(0, sisaPercobaan - 1);
+      setSisaPercobaan(sisaBaru);
+      setBannerError(true);
+      setErrorPassword('Kata sandi tidak cocok dengan ID Pengurus');
+    }
+  };
+
+  const handleUsernameChange = (e) => {
+    setUsername(e.target.value);
+  };
+
+  const handlePasswordChange = (e) => {
+    setPassword(e.target.value);
+  };
+
+  const handleHubungiAdmin = () => {
+    const pesan = encodeURIComponent(
+      'Halo Admin Utama Bank Sampah Desa Kebraon, saya pengurus ingin meminta bantuan reset kata sandi akun.'
+    );
+    window.open(`https://wa.me/6281234567890?text=${pesan}`, '_blank');
+  };
+
+  const handleKembaliKeLogin = () => {
+    setUsername('');
+    setPassword('');
+    setShowPassword(false);
+    setErrorUsername('');
+    setErrorPassword('');
+    setBannerError(false);
+    setIsLupaSandi(false);
   };
 
   return (
-    <div className="login-page-wrapper">
-      <div className="login-card-box">
-        {/* LOGO */}
-        <div className="login-logo-area">
-          <img
-            src={logoBankSampah}
-            alt="Logo Bank Sampah Desa Kebraon"
-            className="login-logo-img"
-          />
-        </div>
-
-        {/* JUDUL & SUBJUDUL */}
-        <h1 className="login-heading">Login Pengurus Bank Sampah</h1>
-        <p className="login-subtext">
-          Portal authentikasi pengurus Bank Sampah Desa Kebraon
-        </p>
-
-        {/* FORM LOGIN */}
-        <form className="login-form-area" onSubmit={handleSubmit}>
-          {/* USERNAME */}
-          <div className="login-field-group">
-            <label className="login-field-label">
-              USERNAME / ID PENGURUS
-            </label>
-            <div className="login-input-box">
-              <IdCard size={17} className="login-field-icon" />
-              <input
-                type="text"
-                placeholder="Contoh: ADM-DESA-01"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                required
-              />
-            </div>
+    <div className="login-page">
+      {!isLupaSandi ? (
+        <div className="login-card">
+          <div className="login-header">
+            <img
+              src={logoBasdika}
+              alt="Logo BASDIKA"
+              className="login-logo-img"
+            />
+            <h1 className="login-title">Login Pengurus Bank Sampah</h1>
+            <p className="login-subtitle">
+              Portal authentikasi pengurus Bank Sampah Desa Kebraon
+            </p>
           </div>
 
-          {/* KATA SANDI */}
-          <div className="login-field-group">
-            <div className="login-label-header">
-              <label className="login-field-label">KATA SANDI</label>
-              <a
-                href="#lupa-sandi"
-                className="login-forgot-btn"
-                onClick={(e) => {
-                  e.preventDefault();
-                  alert(
-                    'Silakan hubungi Admin Pusat RW 01–05 untuk reset kata sandi pengurus.'
-                  );
-                }}
-              >
-                Lupa Kata Sandi?
-              </a>
+          {bannerError && (
+            <div className="login-alert-banner">
+              <AlertCircle size={18} className="alert-banner-icon" />
+              <div className="alert-banner-content">
+                <p className="alert-banner-title">Kredensial Tidak Sesuai</p>
+                <p className="alert-banner-desc">
+                  ID Pengurus atau Kata Sandi yang dimasukkan salah.{' '}
+                  <strong>
+                    Sisa kesempatan: {sisaPercobaan} kali percobaan.
+                  </strong>
+                </p>
+              </div>
             </div>
-            <div className="login-input-box">
-              <Lock size={17} className="login-field-icon" />
-              <input
-                type={showPassword ? 'text' : 'password'}
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-              <button
-                type="button"
-                className="login-eye-btn"
-                onClick={() => setShowPassword(!showPassword)}
-                aria-label="Tampilkan atau sembunyikan kata sandi"
+          )}
+
+          <form onSubmit={handleLogin} className="login-form" noValidate>
+            <div className="form-group">
+              <div className="label-row">
+                <label htmlFor="username-pengurus">
+                  USERNAME / ID PENGURUS
+                </label>
+              </div>
+              <div
+                className={`input-wrapper ${
+                  errorUsername ? 'has-error' : ''
+                }`}
               >
-                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
-              </button>
+                <IdCard size={17} className="input-icon-left" />
+                <input
+                  id="username-pengurus"
+                  type="text"
+                  autoComplete="off"
+                  placeholder="Contoh: ADM-DESA-01"
+                  value={username}
+                  onChange={handleUsernameChange}
+                />
+              </div>
+              {errorUsername && (
+                <p className="field-error-text">
+                  <AlertCircle size={13} />
+                  <span>{errorUsername}</span>
+                </p>
+              )}
             </div>
-          </div>
 
-          {/* TOMBOL MASUK */}
-          <button type="submit" className="login-submit-btn">
-            <span>Masuk Sistem</span>
-            <ArrowRight size={17} />
-          </button>
-        </form>
+            <div className="form-group">
+              <div className="label-row">
+                <label htmlFor="password-pengurus">KATA SANDI</label>
+                <button
+                  type="button"
+                  className="btn-lupa-sandi"
+                  onClick={() => setIsLupaSandi(true)}
+                >
+                  Lupa Kata Sandi?
+                </button>
+              </div>
+              <div
+                className={`input-wrapper ${
+                  errorPassword ? 'has-error' : ''
+                }`}
+              >
+                <Lock size={16} className="input-icon-left" />
+                <input
+                  id="password-pengurus"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="new-password"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={handlePasswordChange}
+                />
+                <button
+                  type="button"
+                  className="btn-toggle-eye"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={
+                    showPassword
+                      ? 'Sembunyikan kata sandi'
+                      : 'Tampilkan kata sandi'
+                  }
+                >
+                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                </button>
+              </div>
+              {errorPassword && (
+                <p className="field-error-text">
+                  <AlertCircle size={13} />
+                  <span>{errorPassword}</span>
+                </p>
+              )}
+            </div>
 
-        {/* LINK KEMBALI KE BERANDA */}
-        <div className="login-back-area">
-          <Link to="/" className="login-back-link">
+            <button type="submit" className="btn-masuk-sistem">
+              <span>Masuk Sistem</span>
+              <ArrowRight size={16} />
+            </button>
+          </form>
+
+          <button
+            type="button"
+            className="btn-kembali-beranda"
+            onClick={() => navigate('/')}
+          >
             <ArrowLeftCircle size={15} />
             <span>Kembali ke Beranda</span>
-          </Link>
-        </div>
+          </button>
 
-        {/* KOTAK PERINGATAN KEAMANAN */}
-        <div className="login-security-box">
-          <ShieldCheck size={18} className="login-shield-icon" />
-          <p className="login-security-text">
-            <strong>Peringatan Keamanan:</strong> Akses terbatas hanya untuk
-            pengurus terdaftar RT/RW. Semua upaya authentikasi dicatat secara
-            digital.
-          </p>
+          <div className="security-notice-box">
+            <ShieldCheck size={18} className="security-icon" />
+            <p>
+              <strong>Peringatan Keamanan:</strong> Akses terbatas hanya untuk
+              pengurus terdaftar RT/RW. Semua upaya authentikasi dicatat secara
+              digital.
+            </p>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="login-card lupa-card">
+          <div className="lupa-icon-circle">
+            <LockKeyhole size={28} />
+          </div>
+
+          <h2 className="lupa-title">LUPA KATA SANDI?</h2>
+          <p className="lupa-desc">
+            Demi keamanan data kas desa, reset kata sandi hanya dapat dilakukan
+            oleh Admin Utama Bank Sampah Desa Kebraon. Silahkan hubungi admin
+            utama untuk bantuan.
+          </p>
+
+          <div className="lupa-actions">
+            <button
+              type="button"
+              className="btn-hubungi-wa"
+              onClick={handleHubungiAdmin}
+            >
+              <span>Hubungi Via WhatsApp</span>
+              <MessageCircle size={17} />
+            </button>
+
+            <button
+              type="button"
+              className="btn-kembali-login"
+              onClick={handleKembaliKeLogin}
+            >
+              <ArrowLeftCircle size={16} />
+              <span>Kembali ke Login</span>
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

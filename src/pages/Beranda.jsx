@@ -1,17 +1,18 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Wallet,
-  BookOpen,
+  Banknote,
   Calendar,
   Clock,
   MapPin,
-  FileText,
   Info,
   Building2,
   X,
   CheckSquare,
   XSquare,
+  Zap,
+  RefreshCw,
 } from 'lucide-react';
 
 import Navbar from '../components/Navbar';
@@ -164,9 +165,20 @@ const DATA_SAMPAH = [
 const KATEGORI_LIST = ['Semua', 'Plastik', 'Kertas', 'Logam', 'Kaca'];
 
 const Beranda = () => {
-  const [activeTab, setActiveTab] = useState('beranda');
+  const { hash } = useLocation();
   const [kategoriAktif, setKategoriAktif] = useState('Semua');
   const [selectedItem, setSelectedItem] = useState(null);
+
+  useEffect(() => {
+    if (hash) {
+      const targetElement = document.querySelector(hash);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [hash]);
 
   const katalogTampil =
     kategoriAktif === 'Semua'
@@ -175,7 +187,7 @@ const Beranda = () => {
 
   return (
     <div className="beranda-page">
-      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
+      <Navbar />
 
       {/* KONTEN UTAMA */}
       <main className="main-content" id="beranda">
@@ -197,15 +209,14 @@ const Beranda = () => {
             </Link>
             <button
               type="button"
-              className="btn-outline-white"
+              className="btn-outline-katalog"
               onClick={() => {
-                setActiveTab('katalog');
                 document
                   .getElementById('katalog')
                   ?.scrollIntoView({ behavior: 'smooth' });
               }}
             >
-              <BookOpen size={16} />
+              <Banknote size={16} />
               <span>Lihat Katalog Harga</span>
             </button>
           </div>
@@ -236,24 +247,26 @@ const Beranda = () => {
           </div>
 
           <div className="jadwal-grid">
+            {/* KARTU 1 */}
             <div className="jadwal-card">
               <div className="jadwal-card-top">
                 <div className="icon-box-green">
                   <Calendar size={18} />
                 </div>
-                <span className="pill-tag">3x Seminggu</span>
+                <span className="pill-tag">1x Sebulan</span>
               </div>
-              <h3 className="jadwal-card-title">Senin, Rabu, &amp; Sabtu</h3>
+              <h3 className="jadwal-card-title">Minggu</h3>
               <p className="jadwal-card-text">
                 Rincian penimbangan sampah anorganik pilahan warga secara rutin
                 setiap minggunya untuk wilayah zona utama.
               </p>
               <div className="jadwal-card-footer">
-                <span>FREKUENSI: 3X / MINGGU</span>
+                <span>FREKUENSI: 1X / SEBULAN</span>
                 <span className="text-green-bold">● BUKA RUTIN</span>
               </div>
             </div>
 
+            {/* KARTU 2 */}
             <div className="jadwal-card">
               <div className="jadwal-card-top">
                 <div className="icon-box-green">
@@ -261,34 +274,27 @@ const Beranda = () => {
                 </div>
                 <span className="pill-tag">Jam Kerja</span>
               </div>
-              <h3 className="jadwal-card-title">08.00 - 14.00 WIB</h3>
+              <h3 className="jadwal-card-title">08.00 – 12.00 WIB</h3>
               <p className="jadwal-card-text">
-                Waktu istirahat petugas pukul 12.00 – 13.00 WIB. Seluruh
-                pencatatan dan penginputan buku tabungan dilakukan langsung di
-                tempat.
+                Seluruh pencatatan dan penginputan buku tabungan dilakukan
+                langsung di tempat.
               </p>
               <div className="jadwal-card-footer">
-                <span>Istirahat: 12.00 – 13.00</span>
-                <span className="text-green-bold">● REAL-TIME INPUT</span>
+                <span className="text-green-bold inline-icon-text">
+                  <Zap size={12} /> REAL-TIME INPUT
+                </span>
               </div>
             </div>
 
+            {/* KARTU 3 */}
             <div className="jadwal-card">
               <div className="jadwal-card-top">
                 <div className="icon-box-green">
                   <MapPin size={18} />
                 </div>
-                <span className="pill-tag">5 Titik Pos</span>
+                <span className="pill-tag">1 Titik Pos</span>
               </div>
-              <h3 className="jadwal-card-title">Balai Warga RW 01 - RW 05</h3>
-              <p className="jadwal-card-text">
-                Pos pelayanan penimbangan tersebar di setiap Balai Warga RT/RW
-                Desa Kebraon untuk memudahkan akses warga.
-              </p>
-              <div className="jadwal-card-footer">
-                <span>LOKASI: DESA KEBRAON</span>
-                <span className="text-green-bold">● TERJANGKAU</span>
-              </div>
+              <h3 className="jadwal-card-title">Balai RW 9</h3>
             </div>
           </div>
         </section>
@@ -304,7 +310,7 @@ const Beranda = () => {
               </p>
             </div>
             <span className="badge-update">
-              <Clock size={13} /> PEMBARUAN: <strong>MINGGU INI</strong>
+              <RefreshCw size={12} /> PEMBARUAN: <strong>MINGGU INI</strong>
             </span>
           </div>
 
@@ -342,7 +348,7 @@ const Beranda = () => {
                       className="btn-detail-syarat"
                       onClick={() => setSelectedItem(item)}
                     >
-                      <FileText size={14} />
+                      <Info size={14} />
                       <span>Detail Persyaratan</span>
                     </button>
                   </div>
@@ -363,7 +369,7 @@ const Beranda = () => {
               sewaktu-waktu sesuai fluktuasi pasar daur ulang pengepul resmi.
             </span>
           </div>
-          <span className="system-code">KODE VERIFIKASI: VER-2026-BS-08</span>
+          <span className="system-code">KODE VERIFIKASI: VER-2026-BS-09</span>
         </div>
       </main>
 
@@ -386,7 +392,7 @@ const Beranda = () => {
                 className="modal-close-btn"
                 onClick={() => setSelectedItem(null)}
               >
-                <X size={18} />
+                <X size={16} />
               </button>
             </div>
 
@@ -428,9 +434,10 @@ const Beranda = () => {
                 <Building2 size={15} /> INFORMASI SEKRETARIAT &amp; LAYANAN
               </p>
               <p className="footer-address">
-                Sekretariat Bank Sampah Desa Kebraon: Balai Desa RW 01-05, Desa
-                Kebraon • Kontak: 0812-3456-7890 • Jam Layanan: Senin – Sabtu
-                08.00 – 14.00 WIB
+                Sekretariat Bank Sampah Desa Kebraon: Balai Desa RW 09, Desa
+                Kebraon • Kontak: 0812-3456-7890
+                <br />
+                • Jam Layanan: Minggu 08.00 - 12.00 WIB
               </p>
             </div>
             <div className="footer-status">

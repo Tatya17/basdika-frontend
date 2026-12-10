@@ -1,87 +1,89 @@
 import React from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { LogIn } from 'lucide-react';
-import logoBankSampah from '../assets/logo-banksampah.png';
+import { NavLink, Link, useLocation } from 'react-router-dom';
+import { ShieldCheck } from 'lucide-react';
+import logoBasdika from '../assets/logo-banksampah.png';
 import './Navbar.css';
 
-const Navbar = ({ activeTab, setActiveTab }) => {
-  const location = useLocation();
-  const navigate = useNavigate();
+const Navbar = () => {
+  const { pathname, hash } = useLocation();
 
-  const handleMenuClick = (tabName, sectionId) => {
-    if (tabName === 'cek-tabungan') {
-      navigate('/cek-tabungan');
-      return;
-    }
+  const handleNavBeranda = (e, targetHash) => {
+    if (pathname === '/') {
+      e.preventDefault();
+      window.history.pushState(null, '', targetHash ? `/${targetHash}` : '/');
+      window.dispatchEvent(new PopStateEvent('popstate'));
 
-    if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        if (setActiveTab) setActiveTab(tabName);
-        const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    } else {
-      if (setActiveTab) setActiveTab(tabName);
-      const el = document.getElementById(sectionId);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      if (targetHash) {
+        document
+          .querySelector(targetHash)
+          ?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
   };
 
-  const currentTab =
-    location.pathname === '/cek-tabungan' ? 'cek-tabungan' : activeTab;
-
   return (
-    <nav className="navbar">
+    <header className="navbar">
       <div className="navbar-container">
-        <div
+        <Link
+          to="/"
           className="navbar-brand"
-          style={{ cursor: 'pointer' }}
-          onClick={() => handleMenuClick('beranda', 'beranda')}
+          onClick={(e) => handleNavBeranda(e, '')}
         >
-          <img src={logoBankSampah} alt="Logo" className="navbar-logo" />
-          <span className="navbar-brand-text">Bank Sampah Desa Kebraon</span>
-        </div>
+          <img
+            src={logoBasdika}
+            alt="Logo BASDIKA"
+            className="navbar-logo"
+          />
+          <div className="navbar-brand-group">
+            <span className="navbar-brand-title">BASDIKA</span>
+            <span className="navbar-brand-subtitle">
+              Bank Sampah Digital Kebraon
+            </span>
+          </div>
+        </Link>
 
-        <div className="navbar-links">
-          <button
-            type="button"
-            className={`nav-item ${currentTab === 'beranda' ? 'active' : ''}`}
-            onClick={() => handleMenuClick('beranda', 'beranda')}
+        <nav className="navbar-links">
+          <Link
+            to="/"
+            onClick={(e) => handleNavBeranda(e, '')}
+            className={
+              pathname === '/' && !hash ? 'nav-item active' : 'nav-item'
+            }
           >
             Beranda
-          </button>
-          <button
-            type="button"
-            className={`nav-item ${currentTab === 'katalog' ? 'active' : ''}`}
-            onClick={() => handleMenuClick('katalog', 'katalog')}
-          >
-            Katalog Harga
-          </button>
-          <button
-            type="button"
-            className={`nav-item ${currentTab === 'jadwal' ? 'active' : ''}`}
-            onClick={() => handleMenuClick('jadwal', 'jadwal')}
+          </Link>
+          <Link
+            to="/#jadwal"
+            onClick={(e) => handleNavBeranda(e, '#jadwal')}
+            className={hash === '#jadwal' ? 'nav-item active' : 'nav-item'}
           >
             Jadwal Penjemputan
-          </button>
-          <button
-            type="button"
-            className={`nav-item ${
-              currentTab === 'cek-tabungan' ? 'active' : ''
-            }`}
-            onClick={() => handleMenuClick('cek-tabungan', '')}
+          </Link>
+          <Link
+            to="/#katalog"
+            onClick={(e) => handleNavBeranda(e, '#katalog')}
+            className={hash === '#katalog' ? 'nav-item active' : 'nav-item'}
+          >
+            Katalog Harga
+          </Link>
+          <NavLink
+            to="/cek-tabungan"
+            className={({ isActive }) =>
+              isActive ? 'nav-item active' : 'nav-item'
+            }
           >
             Cek Tabungan
-          </button>
-        </div>
+          </NavLink>
+        </nav>
 
         <Link to="/login" className="btn-login-nav">
-          <LogIn size={16} />
+          <ShieldCheck size={16} />
           <span>Login Pengurus</span>
         </Link>
       </div>
-    </nav>
+    </header>
   );
 };
 
