@@ -9,6 +9,10 @@ import {
 import Beranda from './pages/Beranda';
 import CekTabungan from './pages/CekTabungan';
 import LoginPengurus from './pages/LoginPengurus';
+import BukuIndukNasabah from './pages/BukuIndukNasabah';
+import RekapKas from './pages/RekapKas';
+import KatalogHarga from './pages/KatalogHarga';
+import JadwalPenjemputan from './pages/JadwalPenjemputan';
 
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
@@ -38,6 +42,19 @@ function App() {
         />
         <Route path="/cek-tabungan" element={<CekTabungan />} />
         <Route path="/login" element={<LoginPengurus />} />
+        <Route
+          path="/dashboard-pengurus/buku-induk"
+          element={<BukuIndukNasabah />}
+        />
+        <Route path="/dashboard-pengurus" element={<RekapKas />} />
+        <Route
+          path="/dashboard-pengurus/katalog-harga"
+          element={<KatalogHarga />}
+        />
+        <Route
+          path="/dashboard-pengurus/jadwal-penjemputan"
+          element={<JadwalPenjemputan />}
+        />
       </Routes>
     </Router>
   );

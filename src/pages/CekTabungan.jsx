@@ -20,7 +20,7 @@ const DATA_WARGA_SIMULASI = {
     idWarga: '#DK-2026-0123',
     tanggalRegistrasi: '12 Januari 2026',
     nama: 'Bpk. Bambang Supriyadi',
-    alamat: 'RT 03 / RW 09',
+    alamat: 'RT 003 / RW 009',
     desa: 'Desa Kebraon',
     noKartu: 'DK-2026-0123',
     nikMasked: 'NIK: 3201***********02',
@@ -558,7 +558,7 @@ const CekTabungan = () => {
                 <Building2 size={15} /> INFORMASI SEKRETARIAT &amp; LAYANAN
               </p>
               <p className="footer-address">
-                Sekretariat Bank Sampah Desa Kebraon: Balai Desa RW 09, Desa
+                Sekretariat Bank Sampah Desa Kebraon: Balai Desa RW 009, Desa
                 Kebraon • Kontak: 0812-3456-7890
                 <br />
                 - Jam Layanan: Minggu 08.00 - 12.00 WIB
