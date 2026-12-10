@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 
 import Navbar from '../components/Navbar';
-import bannerHero from '../assets/banner.png';
+import bannerHero from '../assets/banner.jpeg';
 import botolPet from '../assets/botol-pet.png';
 import botolKaca from '../assets/botol-kaca.png';
 import kertasHvs from '../assets/kertas-hvs.png';
@@ -294,7 +294,7 @@ const Beranda = () => {
                 </div>
                 <span className="pill-tag">1 Titik Pos</span>
               </div>
-              <h3 className="jadwal-card-title">Balai RW 9</h3>
+              <h3 className="jadwal-card-title">Balai RW 009</h3>
             </div>
           </div>
         </section>
@@ -369,7 +369,7 @@ const Beranda = () => {
               sewaktu-waktu sesuai fluktuasi pasar daur ulang pengepul resmi.
             </span>
           </div>
-          <span className="system-code">KODE VERIFIKASI: VER-2026-BS-09</span>
+          <span className="system-code">KODE VERIFIKASI: VER-2026-BS-</span>
         </div>
       </main>
 
@@ -434,7 +434,7 @@ const Beranda = () => {
                 <Building2 size={15} /> INFORMASI SEKRETARIAT &amp; LAYANAN
               </p>
               <p className="footer-address">
-                Sekretariat Bank Sampah Desa Kebraon: Balai Desa RW 09, Desa
+                Sekretariat Bank Sampah Desa Kebraon: Balai Desa RW 009, Desa
                 Kebraon • Kontak: 0812-3456-7890
                 <br />
                 • Jam Layanan: Minggu 08.00 - 12.00 WIB

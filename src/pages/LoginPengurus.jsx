@@ -16,7 +16,7 @@ import logoBasdika from '../assets/logo-banksampah.png';
 import './LoginPengurus.css';
 
 const KREDENSIAL_PENGURUS = {
-  username: 'ADM-DESA-01',
+  username: 'ADM-DESA-009',
   password: 'Kebraon123',
 };
 
@@ -63,7 +63,7 @@ const LoginPengurus = () => {
       cleanUser === KREDENSIAL_PENGURUS.username &&
       cleanPass === KREDENSIAL_PENGURUS.password
     ) {
-      navigate('/dashboard-pengurus');
+      navigate('/dashboard-pengurus/buku-induk');
     } else {
       const sisaBaru = Math.max(0, sisaPercobaan - 1);
       setSisaPercobaan(sisaBaru);
@@ -145,7 +145,7 @@ const LoginPengurus = () => {
                   id="username-pengurus"
                   type="text"
                   autoComplete="off"
-                  placeholder="Contoh: ADM-DESA-01"
+                  placeholder="Contoh: ADM-DESA-009"
                   value={username}
                   onChange={handleUsernameChange}
                 />

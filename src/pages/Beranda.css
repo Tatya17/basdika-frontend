@@ -12,10 +12,10 @@
 
 /* MAIN CONTENT */
 .main-content {
-  max-width: 1240px;
+  max-width: 100%;
   width: 100%;
   margin: 0 auto;
-  padding: 44px 32px 36px;
+  padding: 40px 44px 36px;
   flex: 1;
   scroll-margin-top: 80px;
 }
@@ -88,7 +88,7 @@
 }
 
 .hero-banner-wrapper {
-  max-width: 1020px;
+  width: 100%;
   margin: 0 auto;
   border-radius: 16px;
   overflow: hidden;
@@ -544,16 +544,16 @@
 }
 
 .footer-container {
-  max-width: 1240px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 24px 32px;
+  padding: 18px 28px;
 }
 
 .footer-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  padding-bottom: 18px;
+  padding-bottom: 14px;
   border-bottom: 1px solid #f3f4f6;
   gap: 32px;
 }
@@ -603,7 +603,7 @@
 }
 
 .footer-bottom {
-  padding-top: 16px;
+  padding-top: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
