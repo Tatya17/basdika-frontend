@@ -8,6 +8,16 @@ import {
   Camera,
 } from 'lucide-react';
 import AdminLayout from '../components/AdminLayout';
+
+import botolPet from '../assets/botol-pet.png';
+import botolKaca from '../assets/botol-kaca.png';
+import kertasHvs from '../assets/kertas-hvs.png';
+import kalengAluminium from '../assets/kaleng-aluminium.png';
+import kardusCokelat from '../assets/kardus-cokelat.png';
+import besiTua from '../assets/besi-tua.png';
+import tutupHdpe from '../assets/tutup-hdpe.png';
+import gelasPp from '../assets/gelas-pp.png';
+
 import './KatalogHarga.css';
 
 const DATA_AWAL_KATALOG = [
@@ -17,6 +27,7 @@ const DATA_AWAL_KATALOG = [
     kategori: 'Plastik',
     harga: 3500,
     syarat: 'Kering, tanpa label & tutup',
+    gambar: botolPet,
     tampilWarga: true,
   },
   {
@@ -25,6 +36,7 @@ const DATA_AWAL_KATALOG = [
     kategori: 'Kaca',
     harga: 1000,
     syarat: 'Utuh tidak pecah, bersih',
+    gambar: botolKaca,
     tampilWarga: true,
   },
   {
@@ -33,6 +45,7 @@ const DATA_AWAL_KATALOG = [
     kategori: 'Kertas',
     harga: 1800,
     syarat: 'Kering, tidak basah/berminyak',
+    gambar: kertasHvs,
     tampilWarga: true,
   },
   {
@@ -41,6 +54,7 @@ const DATA_AWAL_KATALOG = [
     kategori: 'Logam',
     harga: 14000,
     syarat: 'Bersih dari sisa cairan, gepeng',
+    gambar: kalengAluminium,
     tampilWarga: true,
   },
   {
@@ -49,6 +63,7 @@ const DATA_AWAL_KATALOG = [
     kategori: 'Kertas',
     harga: 2200,
     syarat: 'Dilipat rapi, bebas lakban tebal',
+    gambar: kardusCokelat,
     tampilWarga: true,
   },
   {
@@ -57,6 +72,7 @@ const DATA_AWAL_KATALOG = [
     kategori: 'Logam',
     harga: 4500,
     syarat: 'Bebas material non-logam',
+    gambar: besiTua,
     tampilWarga: true,
   },
   {
@@ -65,6 +81,7 @@ const DATA_AWAL_KATALOG = [
     kategori: 'Plastik',
     harga: 3800,
     syarat: 'Terpisah dari badan botol',
+    gambar: tutupHdpe,
     tampilWarga: true,
   },
   {
@@ -73,6 +90,7 @@ const DATA_AWAL_KATALOG = [
     kategori: 'Plastik',
     harga: 4000,
     syarat: 'Bersih tanpa sedotan & lid',
+    gambar: gelasPp,
     tampilWarga: true,
   },
 ];
@@ -100,6 +118,7 @@ const KatalogHarga = () => {
   const [formTambahSyarat, setFormTambahSyarat] = useState('');
   const [formTambahTampil, setFormTambahTampil] = useState(true);
   const [namaFileFoto, setNamaFileFoto] = useState('');
+  const [previewFotoBaru, setPreviewFotoBaru] = useState('');
 
   const [notifikasi, setNotifikasi] = useState(null);
 
@@ -164,7 +183,19 @@ const KatalogHarga = () => {
     setFormTambahSyarat('');
     setFormTambahTampil(true);
     setNamaFileFoto('');
+    setPreviewFotoBaru('');
     setIsModalTambahOpen(true);
+  };
+
+  const handlePilihFoto = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) {
+      setNamaFileFoto('');
+      setPreviewFotoBaru('');
+      return;
+    }
+    setNamaFileFoto(file.name);
+    setPreviewFotoBaru(URL.createObjectURL(file));
   };
 
   const handleSimpanTambah = (e) => {
@@ -190,6 +221,7 @@ const KatalogHarga = () => {
         : 'Plastik',
       harga: angkaBersih,
       syarat: formTambahSyarat.trim() || 'Bersih, kering, dan sudah dipilah',
+      gambar: previewFotoBaru || botolPet,
       tampilWarga: formTambahTampil,
     };
 
@@ -304,7 +336,16 @@ const KatalogHarga = () => {
               <tbody>
                 {dataTerfilter.map((item) => (
                   <tr key={item.id}>
-                    <td className="td-nama-sampah">{item.nama}</td>
+                    <td className="td-nama-sampah">
+                      <div className="sampah-item-cell">
+                        <img
+                          src={item.gambar}
+                          alt={item.nama}
+                          className="sampah-thumb"
+                        />
+                        <span>{item.nama}</span>
+                      </div>
+                    </td>
                     <td>
                       <span
                         className={`badge-kat ${item.kategori.toLowerCase()}`}
@@ -370,12 +411,21 @@ const KatalogHarga = () => {
 
               <form onSubmit={handleSimpanEdit} className="kmodal-body">
                 <div className="kmodal-item-preview">
-                  <p className="preview-name">{itemEdit.nama}</p>
-                  <span
-                    className={`badge-kat ${itemEdit.kategori.toLowerCase()}`}
-                  >
-                    Kategori: {itemEdit.kategori}
-                  </span>
+                  <div className="sampah-item-cell">
+                    <img
+                      src={itemEdit.gambar}
+                      alt={itemEdit.nama}
+                      className="sampah-thumb"
+                    />
+                    <div>
+                      <p className="preview-name">{itemEdit.nama}</p>
+                      <span
+                        className={`badge-kat ${itemEdit.kategori.toLowerCase()}`}
+                      >
+                        Kategori: {itemEdit.kategori}
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="kform-group">
@@ -476,9 +526,7 @@ const KatalogHarga = () => {
                     type="file"
                     accept="image/png, image/jpeg"
                     hidden
-                    onChange={(e) =>
-                      setNamaFileFoto(e.target.files?.[0]?.name || '')
-                    }
+                    onChange={handlePilihFoto}
                   />
                   <Camera size={22} className="kupload-icon" />
                   <p className="kupload-title">
