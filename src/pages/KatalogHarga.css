@@ -530,3 +530,30 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* THUMBNAIL GAMBAR JENIS SAMPAH */
+.katalog-table th:nth-child(1),
+.katalog-table td:nth-child(1) {
+  width: 28%;
+}
+
+.katalog-table th:nth-child(4),
+.katalog-table td:nth-child(4) {
+  width: 25%;
+}
+
+.sampah-item-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sampah-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  flex-shrink: 0;
+}
