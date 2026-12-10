@@ -42,7 +42,7 @@ const DATA_MUTASI_KAS = [
     tanggal: '19 Nov 2026',
     jam: '14.20 WIB',
     noBukti: 'WD-NSB-099-2026',
-    uraian: 'Pencairan Saldo Tabungan Tunai Nasabah (Bpk. Bambang - RT 0s03)',
+    uraian: 'Pencairan Saldo Tabungan Tunai Nasabah (Bpk. Bambang - RT 003)',
     subUraian: 'Buku Tabungan: #042',
     tipe: 'Pengeluaran',
     jumlah: '- Rp 250.000',

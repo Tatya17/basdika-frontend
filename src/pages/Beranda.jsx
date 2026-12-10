@@ -294,7 +294,7 @@ const Beranda = () => {
                 </div>
                 <span className="pill-tag">1 Titik Pos</span>
               </div>
-              <h3 className="jadwal-card-title">Balai RW 9</h3>
+              <h3 className="jadwal-card-title">Balai RW 009</h3>
             </div>
           </div>
         </section>
