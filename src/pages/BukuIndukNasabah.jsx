@@ -5,6 +5,7 @@ import {
   Plus,
   ArrowUp,
   Pencil,
+  Trash2,
   Download,
   ChevronRight,
   X,
@@ -153,7 +154,6 @@ const BukuIndukNasabah = () => {
   const [filterStatus, setFilterStatus] = useState('Semua');
   const [halamanAktif, setHalamanAktif] = useState(1);
 
-  // Modal Tambah Warga Baru
   const [isModalTambahOpen, setIsModalTambahOpen] = useState(false);
   const [tambahNik, setTambahNik] = useState('');
   const [tambahNama, setTambahNama] = useState('');
@@ -162,28 +162,23 @@ const BukuIndukNasabah = () => {
   const [tambahSaldoAwal, setTambahSaldoAwal] = useState('0');
   const [tambahStatus, setTambahStatus] = useState('Aktif');
 
-  // Modal Catat Setoran Sampah (+ Setor)
   const [nasabahSetor, setNasabahSetor] = useState(null);
   const [setorJenisId, setSetorJenisId] = useState('');
   const [setorBerat, setSetorBerat] = useState('');
   const [setorCatatan, setSetorCatatan] = useState('');
 
-  // Modal Penarikan Saldo Tunai (↑ Tarik)
   const [nasabahTarik, setNasabahTarik] = useState(null);
   const [tarikNominal, setTarikNominal] = useState('');
   const [tarikKeterangan, setTarikKeterangan] = useState('');
 
-  // Modal Edit Data Warga (Edit)
   const [nasabahEdit, setNasabahEdit] = useState(null);
   const [editNik, setEditNik] = useState('');
   const [editNama, setEditNama] = useState('');
   const [editRt, setEditRt] = useState('');
   const [editHp, setEditHp] = useState('');
 
-  // Modal Pratinjau PDF
+  const [nasabahHapus, setNasabahHapus] = useState(null);
   const [isModalPdfOpen, setIsModalPdfOpen] = useState(false);
-
-  // Toast Notification Pojok Kanan Bawah
   const [alertBox, setAlertBox] = useState(null);
 
   const tampilkanAlert = (tipe, judul, pesan) => {
@@ -193,20 +188,17 @@ const BukuIndukNasabah = () => {
     }, 4000);
   };
 
-  // Nomor Kartu Anggota Otomatis berikutnya
   const nextNoKartu = useMemo(() => {
     const nomorAkhir = 4490 + daftarNasabah.length + 1;
     return `BS-0821-${nomorAkhir}`;
   }, [daftarNasabah.length]);
 
-  // Hitung jumlah tab status
   const jumlahSemua = daftarNasabah.length;
   const jumlahAktif = daftarNasabah.filter((n) => n.status === 'Aktif').length;
   const jumlahNonAktif = daftarNasabah.filter(
     (n) => n.status === 'Non-Aktif'
   ).length;
 
-  // Filter data
   const dataTerfilter = useMemo(() => {
     return daftarNasabah.filter((item) => {
       const q = kataKunci.trim().toLowerCase();
@@ -233,7 +225,6 @@ const BukuIndukNasabah = () => {
   );
   const jumlahBarisKosong = Math.max(0, ITEMS_PER_PAGE - dataTampil.length);
 
-  // --- HANDLER TAMBAH WARGA BARU ---
   const handleBukaTambah = () => {
     setTambahNik('');
     setTambahNama('');
@@ -241,6 +232,12 @@ const BukuIndukNasabah = () => {
     setTambahSaldoAwal('0');
     setTambahStatus('Aktif');
     setIsModalTambahOpen(true);
+  };
+
+  const handleSaldoAwalChange = (e) => {
+    const hanyaAngka = e.target.value.replace(/\D/g, '');
+    const tanpaNolDepan = hanyaAngka.replace(/^0+(?=\d)/, '');
+    setTambahSaldoAwal(tanpaNolDepan === '' ? '0' : tanpaNolDepan);
   };
 
   const handleSimpanTambah = (e) => {
@@ -275,7 +272,6 @@ const BukuIndukNasabah = () => {
     );
   };
 
-  // --- HANDLER SETOR SAMPAH (+ SETOR) ---
   const handleBukaSetor = (nasabah) => {
     setNasabahSetor(nasabah);
     setSetorJenisId('');
@@ -321,7 +317,6 @@ const BukuIndukNasabah = () => {
     );
   };
 
-  // --- HANDLER PENARIKAN SALDO (↑ TARIK) ---
   const handleBukaTarik = (nasabah) => {
     setNasabahTarik(nasabah);
     setTarikNominal('');
@@ -371,7 +366,6 @@ const BukuIndukNasabah = () => {
     );
   };
 
-  // --- HANDLER EDIT DATA WARGA ---
   const handleBukaEdit = (nasabah) => {
     setNasabahEdit(nasabah);
     setEditNik(nasabah.nik);
@@ -414,7 +408,28 @@ const BukuIndukNasabah = () => {
     );
   };
 
-  // --- HANDLER UNDUH PDF ---
+  const handleKonfirmasiHapus = () => {
+    if (!nasabahHapus) return;
+    const { id, nama, noKartu } = nasabahHapus;
+    const daftarBaru = daftarNasabah.filter((item) => item.id !== id);
+    setDaftarNasabah(daftarBaru);
+
+    const maxHalamanBaru = Math.max(
+      1,
+      Math.ceil(daftarBaru.length / ITEMS_PER_PAGE)
+    );
+    if (halamanAktif > maxHalamanBaru) {
+      setHalamanAktif(maxHalamanBaru);
+    }
+
+    setNasabahHapus(null);
+    tampilkanAlert(
+      'success',
+      'Data nasabah berhasil dihapus',
+      `Nasabah ${nama} (${noKartu}) telah dihapus dari Buku Induk Nasabah.`
+    );
+  };
+
   const handleSimpanPdf = () => {
     setIsModalPdfOpen(false);
     tampilkanAlert(
@@ -427,7 +442,6 @@ const BukuIndukNasabah = () => {
   return (
     <AdminLayout>
       <div className="buku-induk-page">
-        {/* TOP BANNER HEADER CARD */}
         <section className="bi-hero-card">
           <div>
             <span className="bi-pill-badge">DATA INDUK WARGA</span>
@@ -443,7 +457,6 @@ const BukuIndukNasabah = () => {
           </div>
         </section>
 
-        {/* 3 SUMMARY CARDS */}
         <section className="bi-summary-grid">
           <div className="bi-stat-card">
             <div className="bi-stat-top">
@@ -456,7 +469,7 @@ const BukuIndukNasabah = () => {
             </div>
             <div className="bi-stat-divider" />
             <div className="bi-stat-foot">
-              <span>Data dari RT 001-00S6</span>
+              <span>Data dari RT 001-006</span>
               <span className="bi-mini-pill green">100% Terdata</span>
             </div>
           </div>
@@ -493,7 +506,6 @@ const BukuIndukNasabah = () => {
           </div>
         </section>
 
-        {/* FILTER & SEARCH BAR CARD */}
         <section className="bi-toolbar-card">
           <div className="bi-search-wrap">
             <Search size={16} className="bi-search-icon" />
@@ -536,7 +548,6 @@ const BukuIndukNasabah = () => {
           </div>
         </section>
 
-        {/* TABLE INDUK NASABAH */}
         <section className="bi-table-card">
           <div className="bi-table-top">
             <div>
@@ -647,6 +658,13 @@ const BukuIndukNasabah = () => {
                         >
                           <Pencil size={12} /> Edit
                         </button>
+                        <button
+                          type="button"
+                          className="bi-aksi-hapus"
+                          onClick={() => setNasabahHapus(item)}
+                        >
+                          <Trash2 size={13} /> Hapus
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -719,7 +737,6 @@ const BukuIndukNasabah = () => {
           </div>
         </section>
 
-        {/* ================= MODAL 1: TAMBAH WARGA BARU ================= */}
         {isModalTambahOpen && (
           <div
             className="bimodal-overlay"
@@ -813,12 +830,19 @@ const BukuIndukNasabah = () => {
                       <span>Rp</span>
                       <input
                         type="text"
-                        value={tambahSaldoAwal}
-                        onChange={(e) =>
-                          setTambahSaldoAwal(
-                            e.target.value.replace(/\D/g, '') || '0'
-                          )
+                        placeholder="0"
+                        value={
+                          Number(tambahSaldoAwal) > 0
+                            ? Number(tambahSaldoAwal).toLocaleString('id-ID')
+                            : '0'
                         }
+                        onFocus={() => {
+                          if (tambahSaldoAwal === '0') setTambahSaldoAwal('');
+                        }}
+                        onBlur={() => {
+                          if (!tambahSaldoAwal) setTambahSaldoAwal('0');
+                        }}
+                        onChange={handleSaldoAwalChange}
                       />
                     </div>
                   </div>
@@ -858,7 +882,6 @@ const BukuIndukNasabah = () => {
           </div>
         )}
 
-        {/* ================= MODAL 2: CATAT SETORAN SAMPAH ================= */}
         {nasabahSetor && (
           <div
             className="bimodal-overlay"
@@ -976,7 +999,6 @@ const BukuIndukNasabah = () => {
           </div>
         )}
 
-        {/* ================= MODAL 3: PENARIKAN SALDO TUNAI ================= */}
         {nasabahTarik && (
           <div
             className="bimodal-overlay"
@@ -1096,7 +1118,6 @@ const BukuIndukNasabah = () => {
           </div>
         )}
 
-        {/* ================= MODAL 4: EDIT DATA WARGA ================= */}
         {nasabahEdit && (
           <div
             className="bimodal-overlay"
@@ -1207,7 +1228,54 @@ const BukuIndukNasabah = () => {
           </div>
         )}
 
-        {/* ================= MODAL 5: PRATINJAU PDF ================= */}
+        {nasabahHapus && (
+          <div
+            className="bimodal-overlay"
+            onClick={() => setNasabahHapus(null)}
+          >
+            <div
+              className="bimodal-box"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="bimodal-top-row">
+                <span className="bimodal-badge red">
+                  <Trash2 size={12} /> KONFIRMASI HAPUS
+                </span>
+                <button
+                  type="button"
+                  className="bimodal-close"
+                  onClick={() => setNasabahHapus(null)}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <h3 className="bimodal-title">Hapus Data Nasabah?</h3>
+              <p className="bimodal-sub">
+                Anda yakin ingin menghapus data nasabah{' '}
+                <strong>{nasabahHapus.nama}</strong> ({nasabahHapus.noKartu})
+                dari Buku Induk? Tindakan ini tidak dapat dibatalkan.
+              </p>
+
+              <div className="bimodal-footer">
+                <button
+                  type="button"
+                  className="bibtn-batal"
+                  onClick={() => setNasabahHapus(null)}
+                >
+                  Batal
+                </button>
+                <button
+                  type="button"
+                  className="bibtn-danger"
+                  onClick={handleKonfirmasiHapus}
+                >
+                  <Trash2 size={14} /> Ya, Hapus Data
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {isModalPdfOpen && (
           <div
             className="bimodal-overlay"
@@ -1314,7 +1382,6 @@ const BukuIndukNasabah = () => {
           </div>
         )}
 
-        {/* ================= TOAST NOTIFIKASI POJOK KANAN BAWAH ================= */}
         {alertBox && (
           <div className={`bialert-card ${alertBox.tipe}`}>
             <div className={`bialert-icon ${alertBox.tipe}`}>

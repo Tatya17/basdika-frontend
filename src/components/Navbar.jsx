@@ -1,11 +1,12 @@
 import React from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheck, LayoutGrid } from 'lucide-react';
 import logoBasdika from '../assets/logo-banksampah.png';
 import './Navbar.css';
 
 const Navbar = () => {
   const { pathname, hash } = useLocation();
+  const isAdminLoggedIn = localStorage.getItem('isAdminLoggedIn') === 'true';
 
   const handleNavBeranda = (e, targetHash) => {
     if (pathname === '/') {
@@ -78,10 +79,17 @@ const Navbar = () => {
           </NavLink>
         </nav>
 
-        <Link to="/login" className="btn-login-nav">
-          <ShieldCheck size={16} />
-          <span>Login Pengurus</span>
-        </Link>
+        {isAdminLoggedIn ? (
+          <Link to="/dashboard-pengurus/buku-induk" className="btn-login-nav">
+            <LayoutGrid size={16} />
+            <span>Dashboard Pengurus</span>
+          </Link>
+        ) : (
+          <Link to="/login" className="btn-login-nav">
+            <ShieldCheck size={16} />
+            <span>Login Pengurus</span>
+          </Link>
+        )}
       </div>
     </header>
   );

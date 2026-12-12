@@ -5,6 +5,7 @@ import {
   FileSpreadsheet,
   Tags,
   Truck,
+  Home,
   LogOut,
   Building2,
 } from 'lucide-react';
@@ -15,6 +16,7 @@ const AdminLayout = ({ children }) => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
+    localStorage.removeItem('isAdminLoggedIn');
     navigate('/login');
   };
 
@@ -96,6 +98,16 @@ const AdminLayout = ({ children }) => {
               <div className="admin-avatar-circle small">BS</div>
               <span>Budi Santoso</span>
             </div>
+
+            <button
+              type="button"
+              className="admin-btn-beranda"
+              onClick={() => navigate('/')}
+            >
+              <Home size={15} />
+              <span>Lihat Beranda</span>
+            </button>
+
             <button
               type="button"
               className="admin-btn-keluar"

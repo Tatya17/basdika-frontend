@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   IdCard,
@@ -34,6 +34,12 @@ const LoginPengurus = () => {
 
   const [isLupaSandi, setIsLupaSandi] = useState(false);
 
+  useEffect(() => {
+    if (localStorage.getItem('isAdminLoggedIn') === 'true') {
+      navigate('/dashboard-pengurus/buku-induk', { replace: true });
+    }
+  }, [navigate]);
+
   const handleLogin = (e) => {
     e.preventDefault();
 
@@ -63,6 +69,7 @@ const LoginPengurus = () => {
       cleanUser === KREDENSIAL_PENGURUS.username &&
       cleanPass === KREDENSIAL_PENGURUS.password
     ) {
+      localStorage.setItem('isAdminLoggedIn', 'true');
       navigate('/dashboard-pengurus/buku-induk');
     } else {
       const sisaBaru = Math.max(0, sisaPercobaan - 1);
