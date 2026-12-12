@@ -26,6 +26,11 @@ const ScrollToTop = () => {
   return null;
 };
 
+const ProtectedAdminRoute = ({ children }) => {
+  const isAdminLoggedIn = localStorage.getItem('isAdminLoggedIn') === 'true';
+  return isAdminLoggedIn ? children : <Navigate to="/login" replace />;
+};
+
 function App() {
   return (
     <Router>
@@ -44,16 +49,35 @@ function App() {
         <Route path="/login" element={<LoginPengurus />} />
         <Route
           path="/dashboard-pengurus/buku-induk"
-          element={<BukuIndukNasabah />}
+          element={
+            <ProtectedAdminRoute>
+              <BukuIndukNasabah />
+            </ProtectedAdminRoute>
+          }
         />
-        <Route path="/dashboard-pengurus" element={<RekapKas />} />
+        <Route
+          path="/dashboard-pengurus"
+          element={
+            <ProtectedAdminRoute>
+              <RekapKas />
+            </ProtectedAdminRoute>
+          }
+        />
         <Route
           path="/dashboard-pengurus/katalog-harga"
-          element={<KatalogHarga />}
+          element={
+            <ProtectedAdminRoute>
+              <KatalogHarga />
+            </ProtectedAdminRoute>
+          }
         />
         <Route
           path="/dashboard-pengurus/jadwal-penjemputan"
-          element={<JadwalPenjemputan />}
+          element={
+            <ProtectedAdminRoute>
+              <JadwalPenjemputan />
+            </ProtectedAdminRoute>
+          }
         />
       </Routes>
     </Router>

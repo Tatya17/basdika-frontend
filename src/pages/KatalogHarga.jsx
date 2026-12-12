@@ -111,6 +111,8 @@ const KatalogHarga = () => {
   const [formEditSyarat, setFormEditSyarat] = useState('');
   const [formEditTampil, setFormEditTampil] = useState(true);
 
+  const [itemHapus, setItemHapus] = useState(null);
+
   const [isModalTambahOpen, setIsModalTambahOpen] = useState(false);
   const [formTambahNama, setFormTambahNama] = useState('');
   const [formTambahKategori, setFormTambahKategori] = useState('');
@@ -174,6 +176,17 @@ const KatalogHarga = () => {
       )} / kg di katalog warga.`
     );
     setItemEdit(null);
+  };
+
+  const handleKonfirmasiHapusItem = () => {
+    if (!itemHapus) return;
+    const { id, nama } = itemHapus;
+    setDaftarSampah((prev) => prev.filter((item) => item.id !== id));
+    setItemHapus(null);
+    tampilkanNotif(
+      'Item Katalog Berhasil Dihapus',
+      `Jenis sampah ${nama} telah dihapus dari katalog harga.`
+    );
   };
 
   const handleBukaTambah = () => {
@@ -358,13 +371,22 @@ const KatalogHarga = () => {
                     </td>
                     <td className="td-syarat-sampah">{item.syarat}</td>
                     <td>
-                      <button
-                        type="button"
-                        className="btn-edit-harga"
-                        onClick={() => handleBukaEdit(item)}
-                      >
-                        Edit Harga
-                      </button>
+                      <div className="katalog-aksi-group">
+                        <button
+                          type="button"
+                          className="btn-edit-harga"
+                          onClick={() => handleBukaEdit(item)}
+                        >
+                          Edit Harga
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-hapus-katalog"
+                          onClick={() => setItemHapus(item)}
+                        >
+                          Hapus
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -499,6 +521,46 @@ const KatalogHarga = () => {
                   </button>
                 </div>
               </form>
+            </div>
+          </div>
+        )}
+
+        {itemHapus && (
+          <div className="kmodal-overlay" onClick={() => setItemHapus(null)}>
+            <div className="kmodal-box" onClick={(e) => e.stopPropagation()}>
+              <div className="kmodal-header">
+                <h3>Hapus Item Katalog</h3>
+                <button
+                  type="button"
+                  className="kmodal-close"
+                  onClick={() => setItemHapus(null)}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <div className="kmodal-body">
+                <p style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.5 }}>
+                  Apakah Anda yakin ingin menghapus{' '}
+                  <strong style={{ color: '#111827' }}>{itemHapus.nama}</strong>{' '}
+                  dari daftar katalog harga sampah?
+                </p>
+                <div className="kmodal-footer">
+                  <button
+                    type="button"
+                    className="kbtn-batal"
+                    onClick={() => setItemHapus(null)}
+                  >
+                    Batal
+                  </button>
+                  <button
+                    type="button"
+                    className="kbtn-hapus-confirm"
+                    onClick={handleKonfirmasiHapusItem}
+                  >
+                    Ya, Hapus Item
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         )}

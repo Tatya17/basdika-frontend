@@ -160,6 +160,28 @@
   padding: 0 4px;
 }
 
+.admin-btn-beranda {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.admin-btn-beranda:hover {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+
 .admin-btn-keluar {
   width: 100%;
   padding: 10px 14px;
